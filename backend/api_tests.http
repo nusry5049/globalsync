@@ -1,0 +1,13 @@
+# HTTPie / VS Code REST Client Collection for Weather Fusion API
+
+### Root Endpoint
+GET http://localhost:8000/
+
+### Basic Search
+GET http://localhost:8000/api/weather/search?q=San+Francisco
+
+### Search by coordinates
+GET http://localhost:8000/api/weather/search?q=37.7749,-122.4194
+
+### Get raw comparison data (Future endpoint)
+GET http://localhost:8000/api/weather/compare?q=London

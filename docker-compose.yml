@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENWEATHERMAP_API_KEY=${OPENWEATHERMAP_API_KEY}
+      - WEATHERAPI_API_KEY=${WEATHERAPI_API_KEY}
+      - EXCHANGERATE_API_KEY=${EXCHANGERATE_API_KEY}
+      - GNEWS_API_KEY=${GNEWS_API_KEY}
+      - DATABASE_URL=sqlite:///./weather_fusion.db
+    volumes:
+      - ./backend/weather_fusion.db:/app/weather_fusion.db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
